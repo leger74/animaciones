@@ -1,0 +1,188 @@
+
+
+body{
+    display: grid;
+    place-content: center;
+    min-height: 50vh;
+}
+
+.pulser{
+    width: 80px;
+    height: 80px;
+    background-color: #09f;
+    border-radius: 50%;
+    position:relative;
+   /* transition-duration: .6s;
+    /*transition-property: scale, background;*/
+    transition-timing-function: ease-in-out;/*steps(5); aqui podemos decirle en cuantos pasos se hace la animacion*//* cubic-bezier(x1, y1 x2 y2*/
+    /*transition-delay: 1s;*/
+    opacity: 0;
+    /*Transition ahorra codigo
+    se puede poner la propiedad que queremos animar con el tiempo y el tiempo de ntrada y salidas*/
+    transition: all 300ms ease-in-out;/*estado final*/
+  
+  
+}
+
+
+section{
+    display: flex;
+    gap: 50px;
+    justify-content: center;
+    align-items: center;
+
+}
+
+
+
+ section:hover .pulser{
+    opacity: 1;
+  
+}
+
+
+.pulser:first-child {
+    transition-delay: 0s;
+    scale: 1.2;
+    background: purple;
+   
+}
+
+.pulser:nth-child(2) {
+    transition-delay: 300ms;
+    scale: 1.2;
+    background: yellow;
+}
+
+.pulser:nth-child(3) {
+    transition-delay: 600ms;
+       scale: 1.2;
+    background: red;
+}
+
+
+
+/* Seccion pulsera aqui vemos una transicion al comienzo con una velocidad mas lenta y cuando salimos va mas rapido*/
+
+
+.pulsera{
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #09f;
+    transition: all 300ms ease-in-out;/*Transicion al final*/
+    margin-top: 100px;
+
+}
+
+
+.pulsera:hover{
+    scale: 1.5;
+    background: red;
+     transition-duration: 1s ;/*la primera transicion. la inicial*/
+}
+
+/*SECCION KEYFRAMES*/
+
+.pulsera1{
+    width: 50px;
+    height: 50px;
+    background:red;
+    border-radius: 50%;
+    margin: 100px;
+    transition: all 500ms ease-in-out;
+   
+    
+    position: relative;
+   /* animation: move; quito la animacion del movimiento para jugar con la pulsera 11*/
+   animation: pulsera11;
+  
+
+}
+
+
+
+@keyframes move{
+    from {
+        transform: translateY(0px) ;
+    }
+    to { transform:translateY(100px)
+
+    }
+}
+
+@keyframes pulsera11{
+    0% {
+        opacity: 1;
+    }
+    50% {
+        scale: 1.5;
+        opacity: .3;
+    }
+    100% {
+        opacity: .0;
+    }
+}
+
+.pulsera1::after{
+    content:"";
+    position: absolute ;
+    width: 100%;
+    height: 100%;
+    background: #09f;
+    top: 0;
+    left: 0;
+    border-radius: 50% ;
+    scale: 2;
+    z-index: -1;
+    opacity: 0;
+    animation-name: pulsera11;
+    animation-duration: 1s;
+    animation-timing-function: ease ;
+    animation-iteration-count: 3;
+    animation-delay: 1s;
+    
+    
+}
+
+.pulsera1:hover{
+    scale: 2;
+}
+
+
+/* SECCION PULSERA 2 AQUI TRATO DE QUE CUANDO HAGO HOVER EL EL TITULO APAREZCAN LAS IMAGENES CON DELAY*/
+
+.pulsera2{
+    width: 60px;
+    height: 60px;
+    background: red;
+    border-radius: 50%;
+    position: relative;
+    opacity: 0;
+    transition: all 1s ;
+
+}
+
+.caja{
+    display: flex;
+    gap: 30px;
+}
+
+.caja:hover .pulsera2{
+    opacity: 1;
+}
+
+.pulsera2:first-child{
+    transition-delay: 0;
+}
+
+.pulsera2:nth-child(1){
+    transition-delay: 200ms;
+}
+
+.pulsera2:nth-child(2){
+    transition-delay: 400ms;
+}
+
+
+
